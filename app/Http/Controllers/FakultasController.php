@@ -41,7 +41,9 @@ class FakultasController extends Controller
      */
     public function show(Fakultas $fakultas)
     {
-        //
+        return view('fakultas.detail-fakultas', [
+            'fakultas'=> $fakultas
+        ]);
     }
 
     /**
@@ -60,6 +62,12 @@ class FakultasController extends Controller
     public function update(Request $request, Fakultas $fakultas)
     {
         //
+        $fakultas->update(
+            [ 'nama_fakultas' => $request->nama_fakultas,
+            'nama_dekan' => $request->nama_dekan,
+             ]
+        );
+        return redirect()->route('fakultas.index')->with('success', 'berhasil');
     }
 
     /**
@@ -67,7 +75,7 @@ class FakultasController extends Controller
      */
     public function destroy(Fakultas $fakulta)
     {
-        $fakulta->delete();
+        $fakulta->delete(0);
 
         return redirect()->back();
     }
